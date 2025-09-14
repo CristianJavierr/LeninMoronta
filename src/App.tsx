@@ -5,6 +5,7 @@ function App() {
   const [scrollY, setScrollY] = useState(0);
   const [activeSection, setActiveSection] = useState('');
   const [isOverBlueSection, setIsOverBlueSection] = useState(true);
+  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
 
   useEffect(() => {
     const handleScroll = () => {
@@ -134,19 +135,19 @@ function App() {
     <div className="min-h-screen bg-white overflow-x-hidden">
       {/* Floating Navigation */}
       <nav className="fixed top-0 left-0 right-0 z-50 bg-white/10 backdrop-blur-xl border-b border-white/20">
-        <div className="max-w-7xl mx-auto px-8 py-6">
+        <div className="max-w-7xl mx-auto px-4 sm:px-8 py-4 sm:py-6">
           <div className="flex items-center justify-between">
             {/* Logo */}
             <div className="flex items-center">
               <div className={isOverBlueSection ? "text-white" : "text-gray-900"}>
-                <h1 className="text-lg font-bold">Lenin Moronta</h1>
+                <h1 className="text-base sm:text-lg font-bold">Lenin Moronta</h1>
                 <p className={`text-xs ${isOverBlueSection ? "text-blue-200" : "text-gray-700"}`}>Aplicacionista en Bioimágenes</p>
               </div>
             </div>
             
             {/* Navigation Links */}
             <div className="hidden md:flex items-center space-x-2">
-              {['inicio', 'perfil', 'servicios', 'contacto'].map((section) => (
+              {['inicio', 'perfil', 'servicios', 'galeria', 'contacto'].map((section) => (
                 <a
                   key={section}
                   href={`#${section}`}
@@ -170,34 +171,51 @@ function App() {
             
             {/* Mobile Menu Button */}
             <div className="md:hidden">
-              <button className={`${isOverBlueSection ? "text-white" : "text-gray-900"} p-3 rounded-lg hover:bg-white/10 transition-colors duration-300`}>
-                <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 6h16M4 12h16M4 18h16" />
-                </svg>
+              <button 
+                onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
+                className={`${isOverBlueSection ? "text-white" : "text-gray-900"} p-3 rounded-lg hover:bg-white/10 transition-all duration-300`}
+              >
+                {isMobileMenuOpen ? (
+                  <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
+                  </svg>
+                ) : (
+                  <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 6h16M4 12h16M4 18h16" />
+                  </svg>
+                )}
               </button>
             </div>
           </div>
         </div>
         
         {/* Mobile Menu */}
-        <div className="md:hidden bg-white/10 backdrop-blur-xl border-t border-white/20">
-          <div className="px-8 py-6 space-y-3">
-          {['inicio', 'perfil', 'servicios', 'contacto'].map((section) => (
-            <a
-              key={section}
-              href={`#${section}`}
-              className={`block px-6 py-3 rounded-lg text-xs font-medium transition-all duration-300 ${
-                isOverBlueSection
-                  ? `${activeSection === section ? 'bg-white/20 text-white' : 'text-blue-100 hover:bg-white/10 hover:text-white'}`
-                  : `${activeSection === section ? 'bg-white/20 text-gray-900' : 'text-gray-800 hover:bg-white/10 hover:text-gray-900'}`
-              }`}
-            >
-              {section.charAt(0).toUpperCase() + section.slice(1)}
-            </a>
-          ))}
-            <button className="w-full mt-6 bg-gradient-to-r from-blue-500 to-indigo-600 text-white px-6 py-3 rounded-lg text-xs font-medium">
-              Contactar
-            </button>
+        <div className={`md:hidden overflow-hidden transition-all duration-500 ease-in-out ${
+          isMobileMenuOpen ? 'max-h-96 opacity-100' : 'max-h-0 opacity-0'
+        }`}>
+          <div className="bg-white/10 backdrop-blur-xl border-t border-white/20">
+            <div className="px-4 sm:px-8 py-4 space-y-2">
+              {['inicio', 'perfil', 'servicios', 'galeria', 'contacto'].map((section) => (
+                <a
+                  key={section}
+                  href={`#${section}`}
+                  onClick={() => setIsMobileMenuOpen(false)}
+                  className={`block px-4 py-3 rounded-lg text-sm font-medium transition-all duration-300 transform hover:translate-x-2 ${
+                    isOverBlueSection
+                      ? `${activeSection === section ? 'bg-white/20 text-white shadow-lg' : 'text-blue-100 hover:bg-white/10 hover:text-white'}`
+                      : `${activeSection === section ? 'bg-white/20 text-gray-900 shadow-lg' : 'text-gray-800 hover:bg-white/10 hover:text-gray-900'}`
+                  }`}
+                >
+                  {section.charAt(0).toUpperCase() + section.slice(1)}
+                </a>
+              ))}
+              <button 
+                onClick={() => setIsMobileMenuOpen(false)}
+                className="w-full mt-4 bg-gradient-to-r from-blue-500 to-indigo-600 text-white px-4 py-3 rounded-lg text-sm font-medium hover:from-blue-600 hover:to-indigo-700 transition-all duration-300 transform hover:scale-105 shadow-lg"
+              >
+                Contactar
+              </button>
+            </div>
           </div>
         </div>
       </nav>
@@ -421,7 +439,7 @@ function App() {
       </section>
 
       {/* Galería de Imágenes */}
-      <section className="pb-36 bg-white">
+      <section id="galeria" className="pb-36 bg-white">
         <div className="max-w-7xl mx-auto px-8">
           <div className="text-center mb-24">
             <div className="inline-flex items-center space-x-4 mb-8">
