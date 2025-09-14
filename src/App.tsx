@@ -420,8 +420,127 @@ function App() {
         </div>
       </section>
 
-      {/* Instagram Posts */}
-      
+      {/* Galería de Imágenes */}
+      <section className="pb-36 bg-white">
+        <div className="max-w-7xl mx-auto px-8">
+          <div className="text-center mb-24">
+            <div className="inline-flex items-center space-x-4 mb-8">
+              <div className="w-10 h-10 bg-gradient-to-r from-purple-600 to-pink-600 rounded-full flex items-center justify-center">
+                <svg className="w-5 h-5 text-white" fill="currentColor" viewBox="0 0 24 24">
+                  <path d="M21 19V5c0-1.1-.9-2-2-2H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2zM8.5 13.5l2.5 3.01L14.5 12l4.5 6H5l3.5-4.5z"/>
+                </svg>
+              </div>
+              <h2 className="text-3xl font-bold text-gray-800">
+                Galería de Imágenes
+              </h2>
+            </div>
+            <div className="w-24 h-1 bg-gradient-to-r from-purple-600 to-pink-600 mx-auto rounded-full mb-10"></div>
+            <p className="text-sm text-gray-600 max-w-3xl mx-auto">
+              Una colección visual de momentos destacados en el campo de la bioimagenología médica
+            </p>
+          </div>
+
+          {/* Grid de imágenes */}
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+            {/* Imagen 1 */}
+            <div className="group relative overflow-hidden rounded-2xl shadow-lg hover:shadow-2xl transition-all duration-500 transform hover:-translate-y-2">
+              <img 
+                src="/images/backgrounds/176899339_1299627760431221_3814728669389134224_n.jpg" 
+                alt="Bioimagen médica 1" 
+                className="w-full h-80 object-cover group-hover:scale-110 transition-transform duration-700"
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500">
+                <div className="absolute bottom-6 left-6 right-6">
+                  <h3 className="text-white font-semibold text-lg mb-2">Equipamiento Médico</h3>
+                  <p className="text-white/90 text-sm">Tecnología avanzada en imagenología</p>
+                </div>
+              </div>
+            </div>
+
+            {/* Imagen 2 */}
+            <div className="group relative overflow-hidden rounded-2xl shadow-lg hover:shadow-2xl transition-all duration-500 transform hover:-translate-y-2">
+              <img 
+                src="/images/backgrounds/53619836_388106625361262_1838571227199024703_n.jpg" 
+                alt="Bioimagen médica 2" 
+                className="w-full h-80 object-cover group-hover:scale-110 transition-transform duration-700"
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500">
+                <div className="absolute bottom-6 left-6 right-6">
+                  <h3 className="text-white font-semibold text-lg mb-2">Diagnóstico Preciso</h3>
+                  <p className="text-white/90 text-sm">Análisis detallado de imágenes médicas</p>
+                </div>
+              </div>
+            </div>
+
+            {/* Imagen 3 */}
+            <div className="group relative overflow-hidden rounded-2xl shadow-lg hover:shadow-2xl transition-all duration-500 transform hover:-translate-y-2">
+              <img 
+                src="/images/backgrounds/66501063_466759124176222_8371764694394304295_n.jpg" 
+                alt="Bioimagen médica 3" 
+                className="w-full h-80 object-cover group-hover:scale-110 transition-transform duration-700"
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500">
+                <div className="absolute bottom-6 left-6 right-6">
+                  <h3 className="text-white font-semibold text-lg mb-2">Innovación Tecnológica</h3>
+                  <p className="text-white/90 text-sm">Últimos avances en bioimágenes</p>
+                </div>
+              </div>
+            </div>
+
+            {/* Imagen 4 */}
+            <div className="group relative overflow-hidden rounded-2xl shadow-lg hover:shadow-2xl transition-all duration-500 transform hover:-translate-y-2">
+              <img 
+                src="/images/backgrounds/72457524_554743835278702_3561250841103150135_n.jpg" 
+                alt="Bioimagen médica 4" 
+                className="w-full h-80 object-cover group-hover:scale-110 transition-transform duration-700"
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500">
+                <div className="absolute bottom-6 left-6 right-6">
+                  <h3 className="text-white font-semibold text-lg mb-2">Investigación Médica</h3>
+                  <p className="text-white/90 text-sm">Desarrollo de nuevas técnicas</p>
+                </div>
+              </div>
+            </div>
+
+            {/* Imagen 5 */}
+            <div className="group relative overflow-hidden rounded-2xl shadow-lg hover:shadow-2xl transition-all duration-500 transform hover:-translate-y-2">
+              <img 
+                src="/images/backgrounds/89744535_203261694260640_8797763101471227782_n.jpg" 
+                alt="Bioimagen médica 5" 
+                className="w-full h-80 object-cover group-hover:scale-110 transition-transform duration-700"
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500">
+                <div className="absolute bottom-6 left-6 right-6">
+                  <h3 className="text-white font-semibold text-lg mb-2">Capacitación Profesional</h3>
+                  <p className="text-white/90 text-sm">Formación continua del equipo</p>
+                </div>
+              </div>
+            </div>
+
+            {/* Imagen 6 */}
+            <div className="group relative overflow-hidden rounded-2xl shadow-lg hover:shadow-2xl transition-all duration-500 transform hover:-translate-y-2">
+              <img 
+                src="/images/backgrounds/93222720_3161817017203536_8900580353437967418_n.jpg" 
+                alt="Bioimagen médica 6" 
+                className="w-full h-80 object-cover group-hover:scale-110 transition-transform duration-700"
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500">
+                <div className="absolute bottom-6 left-6 right-6">
+                  <h3 className="text-white font-semibold text-lg mb-2">Excelencia Médica</h3>
+                  <p className="text-white/90 text-sm">Compromiso con la calidad</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          {/* Botón para ver más */}
+          <div className="text-center mt-16">
+            <button className="bg-gradient-to-r from-purple-600 to-pink-600 text-white px-10 py-4 rounded-xl font-semibold hover:shadow-xl transform hover:scale-105 transition-all duration-300">
+              Ver Más Imágenes
+            </button>
+          </div>
+        </div>
+      </section>
 
       {/* Valores y Habilidades */}
       <section className="py-36 bg-gradient-to-br from-blue-900 via-indigo-900 to-purple-900 text-white relative overflow-hidden">
